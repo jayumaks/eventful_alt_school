@@ -1,0 +1,25 @@
+services:
+  api:
+    build: .
+    ports: ["3000:3000"]
+    environment:
+      NODE_ENV: production
+      APP_URL: http://localhost:3000
+      DB_TYPE: postgres
+      DATABASE_URL: postgres://eventful:eventful@db:5432/eventful
+      REDIS_URL: redis://redis:6379
+      JWT_SECRET: ${JWT_SECRET:-change-me-please}
+      QR_SECRET: ${QR_SECRET:-change-me-too-please}
+      PAYSTACK_SECRET_KEY: ${PAYSTACK_SECRET_KEY:-sk_test_replace_me}
+    depends_on: [db, redis]
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: eventful
+      POSTGRES_PASSWORD: eventful
+      POSTGRES_DB: eventful
+    volumes: [pgdata:/var/lib/postgresql/data]
+  redis:
+    image: redis:7-alpine
+volumes:
+  pgdata:

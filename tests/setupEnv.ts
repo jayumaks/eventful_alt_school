@@ -1,0 +1,10 @@
+process.env.NODE_ENV = 'test';
+process.env.DB_TYPE = 'sqlite';
+process.env.SQLITE_PATH = ':memory:';
+process.env.JWT_SECRET = 'test-jwt-secret';
+process.env.QR_SECRET = 'test-qr-secret';
+process.env.PAYSTACK_SECRET_KEY = 'sk_test_dummy';
+process.env.RATE_LIMIT_MAX = '10000';
+process.env.AUTH_RATE_LIMIT_MAX = '10000';
+process.env.ENABLE_SCHEDULER = 'false';
+process.env.APP_URL = 'https://eventful.test';
